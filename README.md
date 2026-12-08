@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Digital Lewache
 
-## Getting Started
+Digital Lewache is a platform for exchanging item for item, with no money involved. People can trade one item for another, or offer several items for a single item.
 
-First, run the development server:
+- No money is involved in an exchange.
+- The people in a trade can negotiate by adding different items.
+- The platform provides the location and the exchange setup so the trade can happen safely.
+
+## Tools
+
+- **Next.js** and **React** for the web app
+- **Tailwind CSS** for styling
+- **MySQL** for the database
+- **Drizzle ORM** and **Drizzle Kit** for the schema and migrations
+- **better-auth** for email and password accounts
+- **GSAP** with **ScrollTrigger** for scroll animation
+- **Three.js**, **React Three Fiber**, and **Drei** for 3D scenes
+- **Docker Compose** for the development and production environments
+
+## Run it
+
+Install dependencies from the `digitallewache` folder:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy the environment template and fill in the values:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`BETTER_AUTH_SECRET` must be a long random string. You can create one with:
 
-## Learn More
+```bash
+openssl rand -base64 32
+```
 
-To learn more about Next.js, take a look at the following resources:
+`DATABASE_URL` must use the same MySQL user, password, database, and host port as the other variables in that file. Development publishes MySQL on port **3307** so it does not clash with a MySQL server already using 3306.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start only the database, then run the app on your machine:
 
-## Deploy on Vercel
+```bash
+docker compose -f docker-compose.dev.yml up db
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Or start the database and the app together, with the app reloading when files change:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run docker:dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+The app applies database migrations when it starts. After you change `src/db/schema.js`, create a new migration and apply it:
+
+```bash
+npm run db:generate
+npm run db:migrate
+```
+
+Stop the development containers with:
+
+```bash
+npm run docker:dev:down
+```
+
+### Production
+
+```bash
+npm run docker:prod
+```
+
+This builds the app image and starts it with MySQL. The site is at [http://localhost:3000](http://localhost:3000). MySQL stays on the Docker network and is not published to your machine.
+
+Stop it with:
+
+```bash
+npm run docker:prod:down
+```
