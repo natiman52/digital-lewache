@@ -42,11 +42,10 @@ openssl rand -base64 32
 
 ### Development
 
-Start only the database, then run the app on your machine:
+Start the app in one command using docker compose:
 
 ```bash
-docker compose -f docker-compose.dev.yml up db
-npm run dev
+docker compose -f docker-compose.dev.yml up
 ```
 
 Or start the database and the app together, with the app reloading when files change:
@@ -67,19 +66,26 @@ npm run db:migrate
 Stop the development containers with:
 
 ```bash
+docker compose -f docker-compose.dev.yml down
+```
+
+    or 
+
+```bash
 npm run docker:dev:down
 ```
 
 ### Production
 
+
 ```bash
-npm run docker:prod
+docker compose up --build
 ```
 
-This builds the app image and starts it with MySQL. The site is at [http://localhost:3000](http://localhost:3000). MySQL stays on the Docker network and is not published to your machine.
+This builds the app image and starts it with MySQL. The site is at [http://localhost:3000](http://localhost:3000). MySQL stays on the Docker network and is not published to your machine. Finally Proxy the port to 80/443
 
 Stop it with:
 
 ```bash
-npm run docker:prod:down
+docker compose down
 ```
