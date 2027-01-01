@@ -69,7 +69,7 @@ Stop the development containers with:
 docker compose -f docker-compose.dev.yml down
 ```
 
-    or 
+or 
 
 ```bash
 npm run docker:dev:down
