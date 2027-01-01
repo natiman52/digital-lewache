@@ -1,5 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
+import Buttons from "@/components/butons";
+
 export default function Home() {
   return (
     <div className="flex items-center justify-between p-4">
@@ -9,15 +10,8 @@ export default function Home() {
         <li>About</li>
         <li>Contact</li>
       </nav>
-      <div className="flex items-center gap-2">
-        <button className=" bg-blue-500 text-white px-4 py-2 rounded-md">Login</button>
-        <Link
-          href="/register"
-          className="bg-green-500 text-white px-4 py-2 rounded-md"
-        >
-          Register
-        </Link>
-      </div>
+      <Buttons />
     </div>
   );
 }
+
