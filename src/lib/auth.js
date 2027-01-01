@@ -12,5 +12,25 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  user: {
+    additionalFields: {
+      city: { type: "string", required: false },
+      neighborhood: { type: "string", required: false },
+      latitude: { type: "number", required: false },
+      longitude: { type: "number", required: false },
+      ratingAverage: {
+        type: "number",
+        required: false,
+        input: false,
+        defaultValue: 0,
+      },
+      ratingCount: {
+        type: "number",
+        required: false,
+        input: false,
+        defaultValue: 0,
+      },
+    },
+  },
   plugins: [nextCookies()],
 });

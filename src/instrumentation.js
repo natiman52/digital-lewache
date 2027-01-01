@@ -5,4 +5,7 @@ export async function register() {
 
   const { runMigrations } = await import("./db/migrate.js");
   await runMigrations();
+
+  const { seedCategories } = await import("./db/seed.js");
+  await seedCategories();
 }
