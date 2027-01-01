@@ -17,6 +17,7 @@
     "auth:generate": "npx --yes auth@1.7.30 generate --output src/db/schema.js --yes"
   },
   "dependencies": {
+    "@better-auth/core": "^1.7.30",
     "@better-auth/drizzle-adapter": "^1.7.30",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
@@ -24,16 +25,22 @@
     "drizzle-orm": "^0.45.4",
     "gsap": "^3.15.1",
     "mysql2": "^3.26.1",
-    "next": "16.5.1",
+    "next": "^16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
   }
 }
